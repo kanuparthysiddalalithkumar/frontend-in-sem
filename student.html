@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Greeting Component Using Props</title>
+
+    <!-- React and Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2ff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        color: #1a237e;
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background-color: #f0f4ff;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 10px;
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .text {
+        color: #2a3eb1;
+        font-size: 20px;
+      }
+
+      .subtext {
+        color: #555;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Student Dashboard</h1>
+    <p>Each student sees a personalized greeting below:</p>
+
+    <!-- React will render here -->
+    <div id="root" class="container"></div>
+
+    <!-- React Code -->
+    <script type="text/babel">
+      // Functional Component that takes name as a prop
+      function Welcome(props) {
+        return (
+          <div className="card">
+            <h2 className="text">Welcome, {props.name}!</h2>
+            <p className="subtext">
+              We’re glad to have you on the Student Dashboard.
+            </p>
+          </div>
+        );
+      }
+
+      // Main App component
+      function App() {
+        const students = ["Deepak", "Lalith", "Ananya", "Ravi", "Meena"];
+
+        return (
+          <div className="container">
+            {students.map((student, index) => (
+              <Welcome key={index} name={student} />
+            ))}
+          </div>
+        );
+      }
+
+      // Rendering the App
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
